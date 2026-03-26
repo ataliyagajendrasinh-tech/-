@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ખેતીવાડી સુપર એપ V2.0 - By Gajendra Ataliya</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+        :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #81c784; --light: #f1f8e9; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light); padding: 10px; margin: 0; color: #333; }
+        .container { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 1000px; margin: 10px auto; border-top: 15px solid var(--primary); border: 1px solid #ddd; }
+        
+        h2 { font-family: 'Noto Serif Gujarati', serif; text-align: center; color: var(--primary); margin-bottom: 5px; }
+        .subtitle { text-align: center; color: var(--secondary); font-size: 14px; margin-bottom: 20px; font-weight: 600; }
+
+        .yt-btn { display: block; width: fit-content; margin: 0 auto 15px auto; background: #FF0000; color: white; text-decoration: none; padding: 8px 20px; border-radius: 25px; font-weight: bold; font-size: 13px; border: 2px solid #ddd; }
+
+        /* Quick Links */
+        .links-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .link-card { background: #e8f5e9; padding: 10px; border-radius: 10px; text-align: center; text-decoration: none; color: var(--primary); font-weight: bold; font-size: 12px; border: 1px solid var(--accent); }
+
+        .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .card { padding: 15px; border-radius: 15px; color: white; text-align: center; font-weight: bold; }
+        .card-exp { background: #d32f2f; } .card-inc { background: #2e7d32; } .card-udhar { background: #f57c00; } .card-profit { background: #0288d1; }
+
+        .tab-bar { display: flex; overflow-x: auto; margin-bottom: 20px; background: #eee; border-radius: 10px; padding: 5px; }
+        .tab-btn { padding: 12px 15px; cursor: pointer; border: none; background: none; font-weight: bold; color: #555; white-space: nowrap; flex: 1; font-family: 'Noto Serif Gujarati', serif; }
+        .tab-btn.active { background: var(--primary); color: white; border-radius: 8px; }
+
+        .section { display: none; padding: 5px 0; }
+        .section.active { display: block; }
+
+        .input-box { background: #f9f9f9; padding: 15px; border-radius: 12px; margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap; border: 1px solid #ddd; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 8px; flex: 1; min-width: 120px; }
+        .btn-add { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: white; border-radius: 10px; overflow: hidden; border: 1px solid #eee; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: left; font-size: 13px; }
+        th { background: #f1f8e9; color: var(--primary); }
+
+        .download-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .btn-dl { padding: 15px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; color: white; }
+        .btn-excel { background: #388e3c; } .btn-pdf { background: #c62828; }
+
+        .footer { text-align: center; margin-top: 30px; padding: 20px; background: #e8f5e9; border-radius: 0 0 20px 20px; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚜 ખેતીવાડી સુપર એપ V2.0</h2>
+    <p class="subtitle">ગજેન્દ્ર અટાલિયા - ખેડૂતનો ડિજિટલ સાથી</p>
+    
+    <a href="https://www.youtube.com/@GajendraAtaliya" target="_blank" class="yt-btn">📺 Subscribe: Gajendra Ataliya</a>
+
+    <div class="links-bar">
+        <a href="https://anyror.gujarat.gov.in/" target="_blank" class="link-card">📄 7/12 & 8-A</a>
+        <a href="https://ikhedut.gujarat.gov.in/" target="_blank" class="link-card">🚜 આઈ-ખેડૂત</a>
+        <a href="https://mausam.imd.gov.in/" target="_blank" class="link-card">☁️ હવામાન આગાહી</a>
+    </div>
+
+    <div class="summary-cards">
+        <div class="card card-exp"><small>કુલ ખર્ચ</small><br>₹<span id="sumExp">0</span></div>
+        <div class="card card-udhar"><small>બાકી દેવું</small><br>₹<span id="sumUdhar">0</span></div>
+        <div class="card card-inc"><small>કુલ આવક</small><br>₹<span id="sumInc">0</span></div>
+        <div class="card card-profit"><small>ચોખ્ખો નફો</small><br>₹<span id="sumProfit">0</span></div>
+    </div>
+
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="showTab('main')">💰 હિસાબ</button>
+        <button class="tab-btn" onclick="showTab('udhar')">💳 ઉધાર-બાકી</button>
+        <button class="tab-btn" onclick="showTab('water')">💧 પિયત</button>
+        <button class="tab-btn" onclick="showTab('stock')">📦 સ્ટોક</button>
+    </div>
+
+    <div id="mainSection" class="section active">
+        <div class="input-box">
+            <select id="mainType"><option value="ખર્ચ">ખર્ચ</option><option value="આવક">આવક</option></select>
+            <input type="text" id="mainDetail" placeholder="વિગત">
+            <input type="number" id="mainAmt" placeholder="રકમ ₹">
+            <button class="btn-add" onclick="addEntry('main')">ઉમેરો</button>
+        </div>
+        <table><thead><tr><th>પ્રકાર</th><th>વિગત</th><th>રકમ ₹</th></tr></thead><tbody id="bodyMain"></tbody></table>
+    </div>
+
+    <div id="udharSection" class="section">
+        <div class="input-box">
+            <input type="text" id="udhName" placeholder="વેપારી/વ્યક્તિનું નામ">
+            <input type="number" id="udhAmt" placeholder="બાકી રકમ ₹">
+            <button class="btn-add" onclick="addEntry('udhar')">નોંધો</button>
+        </div>
+        <table><thead><tr><th>નામ</th><th>બાકી રકમ ₹</th></tr></thead><tbody id="bodyUdhar"></tbody></table>
+    </div>
+
+    <div id="waterSection" class="section">
+        <div class="input-box">
+            <input type="date" id="watDate">
+            <input type="text" id="watField" placeholder="ખેતર/વિભાગ">
+            <input type="text" id="watTime" placeholder="કલાક (દા.ત. 8 કલાક)">
+            <button class="btn-add" onclick="addEntry('water')">નોંધો</button>
+        </div>
+        <table><thead><tr><th>તારીખ</th><th>ખેતર</th><th>સમય</th></tr></thead><tbody id="bodyWater"></tbody></table>
+    </div>
+
+    <div id="stockSection" class="section">
+        <div class="input-box">
+            <input type="text" id="stkItem" placeholder="વસ્તુ (ખાતર/દવા)">
+            <input type="text" id="stkQty" placeholder="જથ્થો (દા.ત. 10 થેલી)">
+            <button class="btn-add" onclick="addEntry('stock')">ઉમેરો</button>
+        </div>
+        <table><thead><tr><th>વસ્તુ</th><th>જથ્થો</th></tr></thead><tbody id="bodyStock"></tbody></table>
+    </div>
+
+    <div class="download-options">
+        <button class="btn-dl btn-excel" onclick="downloadExcel()">📊 Excel ડાઉનલોડ</button>
+        <button class="btn-dl btn-pdf" onclick="generatePDF()">📄 PDF ડાઉનલોડ</button>
+    </div>
+
+    <div class="footer">
+        <b>ગજેન્દ્રસિંહ અટાલિયા</b> - ખેડૂત મિત્ર ડિજિટલ સેવા<br>
+        <small>ખેડૂત સુખી તો બધા સુખી! જય જવાન, જય કિસાન!</small>
+    </div>
+</div>
+
+<div id="pdf-content" style="display:none; padding:30px;">
+    <h1 style="text-align:center; color:#1b5e20;">ખેતીવાડી સંપૂર્ણ રિપોર્ટ V2.0</h1>
+    <hr>
+    <h3>💰 ખર્ચ અને આવક</h3><div id="p-main"></div>
+    <h3>💳 ઉધાર-બાકી હિસાબ</h3><div id="p-udh"></div>
+    <h3>💧 પિયત અને સ્ટોક વિગત</h3><div id="p-wat"></div>
+</div>
+
+<script>
+    let mainData = [], udharData = [], waterData = [], stockData = [];
+
+    function showTab(type) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(type + 'Section').classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function addEntry(type) {
+        if(type === 'main') {
+            const t = document.getElementById('mainType').value, d = document.getElementById('mainDetail').value, a = parseFloat(document.getElementById('mainAmt').value);
+            if(d && a) { mainData.push({t, d, a}); document.getElementById('mainDetail').value=''; document.getElementById('mainAmt').value=''; }
+        } else if(type === 'udhar') {
+            const n = document.getElementById('udhName').value, a = parseFloat(document.getElementById('udhAmt').value);
+            if(n && a) { udharData.push({n, a}); document.getElementById('udhName').value=''; document.getElementById('udhAmt').value=''; }
+        } else if(type === 'water') {
+            const dt = document.getElementById('watDate').value, f = document.getElementById('watField').value, tm = document.getElementById('watTime').value;
+            if(dt && f) { waterData.push({dt, f, tm}); }
+        } else if(type === 'stock') {
+            const i = document.getElementById('stkItem').value, q = document.getElementById('stkQty').value;
+            if(i && q) { stockData.push({i, q}); document.getElementById('stkItem').value=''; document.getElementById('stkQty').value=''; }
+        }
+        updateUI();
+    }
+
+    function updateUI() {
+        let tE = 0, tI = 0, tU = 0;
+        document.getElementById('bodyMain').innerHTML = mainData.map(m => { 
+            if(m.t === 'ખર્ચ') tE += m.a; else tI += m.a;
+            return `<tr><td>${m.t}</td><td>${m.d}</td><td>₹${m.a}</td></tr>`;
+        }).join('');
+        document.getElementById('bodyUdhar').innerHTML = udharData.map(u => { tU += u.a; return `<tr><td>${u.n}</td><td>₹${u.a}</td></tr>`; }).join('');
+        document.getElementById('bodyWater').innerHTML = waterData.map(w => `<tr><td>${w.dt}</td><td>${w.f}</td><td>${w.tm}</td></tr>`).join('');
+        document.getElementById('bodyStock').innerHTML = stockData.map(s => `<tr><td>${s.i}</td><td>${s.q}</td></tr>`).join('');
+        
+        document.getElementById('sumExp').innerText = tE.toLocaleString('hi-IN');
+        document.getElementById('sumInc').innerText = tI.toLocaleString('hi-IN');
+        document.getElementById('sumUdhar').innerText = tU.toLocaleString('hi-IN');
+        document.getElementById('sumProfit').innerText = (tI - tE).toLocaleString('hi-IN');
+    }
+
+    function downloadExcel() {
+        let csv = "data:text/csv;charset=utf-8,\uFEFF";
+        csv += "MAIN HISAB\nType,Detail,Amount\n"; mainData.forEach(m => csv += `${m.t},${m.d},${m.a}\n`);
+        csv += "\nUDHAR BAKI\nName,Amount\n"; udharData.forEach(u => csv += `${u.n},${u.a}\n`);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodeURI(csv));
+        link.setAttribute("download", "Khedut_Super_App_Data.csv");
+        link.click();
+    }
+
+    function generatePDF() {
+        document.getElementById('p-main').innerHTML = document.getElementById('bodyMain').parentElement.outerHTML;
+        document.getElementById('p-udh').innerHTML = document.getElementById('bodyUdhar').parentElement.outerHTML;
+        document.getElementById('p-wat').innerHTML = document.getElementById('bodyWater').parentElement.outerHTML;
+        const element = document.getElementById('pdf-content');
+        element.style.display = 'block';
+        html2pdf().from(element).set({ margin: 10, filename: 'Kheti_Super_Report.pdf' }).save().then(() => element.style.display = 'none');
+    }
+</script>
+
+</body>
+</html>
